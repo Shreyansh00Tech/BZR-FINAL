@@ -191,6 +191,30 @@
     }, { passive: true });
     stage.addEventListener('click', e => { if (e.target === stage) closeLb(); });
 
+    /* ---------- video tour: plays while on screen, unless the visitor paused it ---------- */
+    const tour = $('#tourVideo');
+    const tourBtn = $('#tourBtn');
+    if (tour && tourBtn) {
+        let userPaused = reduce;
+        const syncTour = () => {
+            tourBtn.setAttribute('aria-label', tour.paused ? 'Play video' : 'Pause video');
+            $('use', tourBtn).setAttribute('href', tour.paused ? '#i-play' : '#i-pause');
+        };
+        const playTour = () => { tour.play().catch(() => { /* autoplay blocked: the button still works */ }); };
+        tour.addEventListener('play', syncTour);
+        tour.addEventListener('pause', syncTour);
+        tourBtn.addEventListener('click', () => {
+            userPaused = !tour.paused;
+            if (tour.paused) playTour(); else tour.pause();
+        });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([e]) => {
+                if (!e.isIntersecting) tour.pause();
+                else if (!userPaused) playTour();
+            }, { threshold: 0.35 }).observe(tour);
+        }
+    }
+
     /* ---------- 2 BHK / 3/4 BHK tabs ---------- */
     const tabs = $$('.seg-btn');
     const selectTab = t => {

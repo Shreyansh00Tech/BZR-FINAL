@@ -8,6 +8,8 @@ Phone-first static marketing site for Blue Zone Residency, Noida. No build step,
 - `main.js` – menu, gallery lightbox, tabs, FAQ, bottom-sheet enquiry form (Web3Forms)
 - `fonts/` – Cormorant Garamond (headings) and Manrope (body), self-hosted woff2
 - `*.webp` – photos (`hero-building*`, 4:5 gallery tiles, `full-*` for the lightbox, `card-*` for 2 BHK / 3 BHK)
+- `gal-new-*`, `full-new-*` – December 2026 photos (gallery tile and lightbox versions)
+- `walkthrough.mp4`, `walkthrough-poster.webp` – silent video tour and its still
 - `og-image.jpg` – 1200x630 share image shown in WhatsApp / Facebook / LinkedIn previews
 - `vercel.json`, `robots.txt`, `sitemap.xml` – hosting and SEO (canonical host is `www.bzr.co.in`)
 
